@@ -82,11 +82,17 @@ mod tests {
         }
     }
 
+    /// 9% white over #262626: 38 + (255 - 38) * 23 / 255 = 57.6 -> 0x3a.
+    const BORDER_OVER_BACKGROUND: u32 = 0x3a3a3a;
+    /// Fully transparent black: alpha 0 leaves the background unchanged.
+    const TRANSPARENT_RGBA: u32 = 0x00000000;
+    /// `PRIMARY` with full alpha: compositing yields `PRIMARY` itself.
+    const OPAQUE_PRIMARY_RGBA: u32 = 0x366ffbff;
+
     #[test]
     fn translucent_white_borders_flatten_onto_the_background() {
-        // 9% white over #262626: 38 + (255 - 38) * 23 / 255 = 57.6 -> 0x3a.
-        assert_eq!(over(BORDER_RGBA, BACKGROUND), 0x3a3a3a);
-        assert_eq!(over(0x00000000, BACKGROUND), BACKGROUND);
-        assert_eq!(over(0x366ffbff, BACKGROUND), PRIMARY);
+        assert_eq!(over(BORDER_RGBA, BACKGROUND), BORDER_OVER_BACKGROUND);
+        assert_eq!(over(TRANSPARENT_RGBA, BACKGROUND), BACKGROUND);
+        assert_eq!(over(OPAQUE_PRIMARY_RGBA, BACKGROUND), PRIMARY);
     }
 }
