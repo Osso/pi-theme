@@ -10,24 +10,16 @@ use gpui_kit::component::{Theme, ThemeMode, ThemeRegistry};
 pub const THEME_JSON: &str = include_str!("../assets/theme.json");
 /// The dark theme's name in [`THEME_JSON`].
 pub const DARK: &str = "pi Dark";
-pub const FONT_FAMILY: &str = "DM Sans";
-pub const MONO_FONT_FAMILY: &str = "Liberation Mono";
-/// Base text sizes of [`DARK`]; the rem size follows `font_size`.
-pub const FONT_SIZE: f32 = 20.;
-pub const MONO_FONT_SIZE: f32 = 18.;
-
-const FONTS: [&[u8]; 5] = [
-    include_bytes!("../assets/fonts/DMSans-Regular.ttf"),
-    include_bytes!("../assets/fonts/DMSans-Medium.ttf"),
-    include_bytes!("../assets/fonts/DMSans-SemiBold.ttf"),
-    include_bytes!("../assets/fonts/DMSans-Bold.ttf"),
-    include_bytes!("../assets/fonts/DMSans-Italic.ttf"),
-];
 
 /// Register the bundled DM Sans with the text system.
 pub fn register_fonts(cx: &mut App) -> Result<()> {
     cx.text_system()
-        .add_fonts(FONTS.iter().map(|font| Cow::Borrowed(*font)).collect())
+        .add_fonts(
+            crate::FONTS
+                .iter()
+                .map(|font| Cow::Borrowed(*font))
+                .collect(),
+        )
         .context("load the bundled DM Sans")
 }
 
@@ -70,9 +62,9 @@ mod tests {
             gpui_kit::init(cx);
             super::init(cx).unwrap();
             let theme = cx.theme();
-            assert_eq!(theme.font_family.as_ref(), super::FONT_FAMILY);
-            assert_eq!(theme.mono_font_family.as_ref(), super::MONO_FONT_FAMILY);
-            assert_eq!(f32::from(theme.font_size), super::FONT_SIZE);
+            assert_eq!(theme.font_family.as_ref(), crate::FONT_FAMILY);
+            assert_eq!(theme.mono_font_family.as_ref(), crate::MONO_FONT_FAMILY);
+            assert_eq!(f32::from(theme.font_size), crate::FONT_SIZE);
             assert_eq!(
                 theme.background,
                 gpui_kit::rgb(crate::colors::BACKGROUND).into()

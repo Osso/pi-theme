@@ -8,8 +8,8 @@ description = "pi's shared GPUI look: the pi Dark gpui-kit theme, bundled DM San
 
 [features]
 default = ["gpui"]
-# The theme and font registration; without it only the `colors` constants build.
-gpui = ["dep:gpui-kit", "dep:anyhow"]
+fonts = []
+gpui = ["fonts", "dep:gpui-kit", "dep:anyhow"]
 
 [dependencies]
 gpui-kit = { version = "0.13", optional = true }

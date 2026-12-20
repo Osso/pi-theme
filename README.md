@@ -11,6 +11,6 @@ gpui_kit::init(cx);
 pi_theme::init(cx)?; // register DM Sans + themes, select "pi Dark"
 ```
 
-Apps with their own palette call only `pi_theme::register_fonts` and read `pi_theme::colors`; a crate without gpui (file-manager-core) depends with `default-features = false` to get `colors` alone.
+Apps with their own palette call only `pi_theme::register_fonts` and read `pi_theme::colors`; a crate without gpui (file-manager-core) depends with `default-features = false` to use the palette without bundled fonts. For a different GPUI version, use `default-features = false, features = ["fonts"]` and register `pi_theme::FONTS` with the application's text system. This includes DM Sans without pulling in gpui-kit.
 
 Code: MIT (`LICENSE`). Fonts: SIL OFL 1.1.

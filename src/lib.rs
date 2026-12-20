@@ -10,6 +10,22 @@
 
 pub mod colors;
 
+pub const FONT_FAMILY: &str = "DM Sans";
+pub const MONO_FONT_FAMILY: &str = "Liberation Mono";
+/// Base text sizes of pi Dark. One rem equals the base text size.
+pub const FONT_SIZE: f32 = 20.;
+pub const MONO_FONT_SIZE: f32 = 18.;
+
+/// DM Sans faces for clients with their own font registration API.
+#[cfg(feature = "fonts")]
+pub const FONTS: [&[u8]; 5] = [
+    include_bytes!("../assets/fonts/DMSans-Regular.ttf"),
+    include_bytes!("../assets/fonts/DMSans-Medium.ttf"),
+    include_bytes!("../assets/fonts/DMSans-SemiBold.ttf"),
+    include_bytes!("../assets/fonts/DMSans-Bold.ttf"),
+    include_bytes!("../assets/fonts/DMSans-Italic.ttf"),
+];
+
 #[cfg(feature = "gpui")]
 mod gpui_theme;
 #[cfg(feature = "gpui")]
