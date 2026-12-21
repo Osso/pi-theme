@@ -7,8 +7,11 @@
 //! - [`colors`]: the same palette as plain `0xRRGGBB` / `0xRRGGBBAA` values for
 //!   code that draws outside gpui-kit's theme slots. It builds without gpui
 //!   (`default-features = false`).
+//! - [`noctalia`]: the Noctalia shell's accent colour, which [`init`] uses in
+//!   place of pi Dark's blue and follows as it changes.
 
 pub mod colors;
+pub mod noctalia;
 
 pub const FONT_FAMILY: &str = "DM Sans";
 pub const MONO_FONT_FAMILY: &str = "Liberation Mono";

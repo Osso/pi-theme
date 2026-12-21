@@ -9,12 +9,14 @@ description = "pi's shared GPUI look: the pi Dark gpui-kit theme, bundled DM San
 [features]
 default = ["gpui"]
 fonts = []
-gpui = ["fonts", "dep:gpui-kit", "dep:anyhow"]
+gpui = ["fonts", "dep:gpui-kit", "dep:log"]
 
 [dependencies]
 gpui-kit = { version = "1.1", optional = true }
-anyhow = { version = "1", optional = true }
+anyhow = "1"
+log = { version = "0.4", optional = true }
+serde_json = "1"
 
 [dev-dependencies]
-serde_json = "1"
+tempfile = "3"
 gpui-kit = { version = "1.1", features = ["test-support"] }
